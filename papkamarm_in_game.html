@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Փափկամարմինների աշխարհը</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(145deg,#e0f2fe,#ccfbf1);color:#123047;min-height:100vh;padding:18px}
+main{max-width:720px;margin:20px auto}.hero{background:linear-gradient(135deg,#075985,#0891b2,#5eead4);color:white;border-radius:24px;padding:28px 18px;text-align:center;box-shadow:0 12px 30px #07598530}
+.hero .emoji{font-size:48px}.hero h1{margin:8px 0;font-size:clamp(25px,5vw,36px)}.card{background:white;border-radius:20px;padding:22px;margin-top:16px;box-shadow:0 8px 25px #07598516}
+button{cursor:pointer;border:0;border-radius:13px;padding:14px;font-size:16px;font-weight:bold}.primary{background:#0891b2;color:white;width:100%;margin-top:14px}.option{display:block;width:100%;text-align:left;background:#f0f9ff;border:2px solid #dbeafe;margin:9px 0;color:#123047}.option:hover{border-color:#0891b2}.option.correct{background:#dcfce7;border-color:#16a34a;color:#166534}.option.wrong{background:#fee2e2;border-color:#dc2626;color:#991b1b}.hidden{display:none!important}input{width:100%;padding:14px;border:2px solid #bae6fd;border-radius:12px;font-size:17px}.meta{display:flex;justify-content:space-between;font-weight:bold;margin-bottom:12px}.track{height:9px;background:#e0f2fe;border-radius:20px;overflow:hidden}.track div{height:100%;background:#0d9488;width:0;transition:.2s}.muted{color:#64748b;font-size:14px}.feedback{padding:13px;background:#f0fdfa;border-radius:12px;margin-top:12px;line-height:1.5}.certificate{border:7px double #0891b2;text-align:center;padding:25px;color:#075985}.certificate h2{font-size:32px}.certificate p{line-height:1.6}
+</style>
+</head>
+<body><main>
+<header class="hero"><div class="emoji">🐚 🐙 🦑</div><h1>Փափկամարմինների աշխարհը</h1><div>Կենսաբանություն • 7-րդ դասարան</div><p>Բացահայտի՛ր փափկամարմինների գաղտնիքները։</p></header>
+<section id="intro" class="card"><h2>🎮 Պատրա՞ստ ես խաղալու</h2><label for="player">Գրիր քո անունը՝</label><input id="player" maxlength="24" placeholder="Քո անունը"><p class="muted">20 հարց • 4 պատասխան • Միավորներ և պատվոգիր</p><button class="primary" id="start">Սկսել խաղը 🚀</button></section>
+<section id="quiz" class="card hidden"><div class="meta"><span id="counter"></span><span id="score">⭐ 0</span></div><div class="track"><div id="bar"></div></div><h2 id="question"></h2><div id="answers"></div><div id="feedback" class="feedback hidden"></div><button class="primary hidden" id="next">Հաջորդ հարցը →</button></section>
+<section id="result" class="card hidden"><div class="certificate"><div style="font-size:48px">🏆 🐚</div><h1>ՊԱՏՎՈԳԻՐ</h1><p>Շնորհվում է</p><h2 id="winner"></h2><p>«Փափկամարմինների աշխարհը» խաղին մասնակցելու և կենսաբանության գիտելիքները ցուցադրելու համար։</p><h2 id="points"></h2><p>Կենսաբանություն • 7-րդ դասարան</p></div><button class="primary" id="print">🖨️ Տպել պատվոգիրը</button><button class="primary" id="again">Կրկին խաղալ</button></section>
+</main>
+<script>
+const data=[
+["Ո՞ր կենդանիներն են պատկանում փափկամարմինների տիպին։",["Խխունջները, կակղամորթները և ութոտնուկները","Միջատները և սարդերը","Ձկները և երկկենցաղները","Թռչունները"],0,"Փափկամարմինների օրինակներ են խխունջները, կակղամորթները և գլխոտանիները։"],
+["Ինչպիսի՞ մարմին ունեն փափկամարմինները։",["Հոդավորված և կարծր","Փափուկ և չհատվածավորված","Փետրավոր","Ոսկրային"],1,"Նրանց մարմինը փափուկ է և չհատվածավորված։"],
+["Ի՞նչ է խեցին։",["Շնչառական օրգան","Մարմինը պաշտպանող կարծր ծածկույթ","Մարսողական օրգան","Շոշափուկ"],1,"Խեցին պաշտպանում է փափկամարմնի փափուկ մարմինը։"],
+["Ո՞րն է փափկամարմինների շարժման հիմնական օրգանը։",["Թևը","Լողակը","Մկանուտ ոտքը","Պոչը"],2,"Մկանուտ ոտքի օգնությամբ շատ փափկամարմիններ տեղաշարժվում են։"],
+["Փափկամարմինների ո՞ր խումբն ունի երկու խեցի։",["Գլխոտանիներ","Երկփեղկանիներ","Փորոտանիներ","Միջատներ"],1,"Երկփեղկանիների խեցին կազմված է երկու փեղկերից։"],
+["Ո՞ր կենդանին է պատկանում գլխոտանիներին։",["Ութոտնուկը","Խաղողի խխունջը","Անձրևորդը","Միդիան"],0,"Ութոտնուկը գլխոտանի փափկամարմին է։"],
+["Ո՞ր կենդանին է պատկանում փորոտանիներին։",["Կաղամարը","Միդիան","Խաղողի խխունջը","Ութոտնուկը"],2,"Խխունջները փորոտանիների ներկայացուցիչներ են։"],
+["Որտե՞ղ են ապրում փափկամարմինների շատ տեսակներ։",["Միայն անապատում","Ջրում և ցամաքում","Միայն օդում","Միայն բևեռներում"],1,"Փափկամարմիններն ապրում են ծովերում, քաղցրահամ ջրերում և ցամաքում։"],
+["Ինչո՞վ են շնչում ջրային շատ փափկամարմիններ։",["Թոքերով","Խռիկներով","Մաշկի թեփուկներով","Փետուրներով"],1,"Ջրային շատ տեսակներ շնչում են խռիկներով։"],
+["Ինչո՞վ են շնչում ցամաքային խխունջները։",["Թոքանման խոռոչով","Խռիկներով","Լողակներով","Խեցիով"],0,"Ցամաքային խխունջներն ունեն թոքանման շնչառական օրգան։"],
+["Ինչո՞վ են սնվում շատ խխունջներ։",["Միայն ձկներով","Բույսերով","Միայն քարերով","Միայն միջատներով"],1,"Շատ ցամաքային խխունջներ սնվում են բույսերով։"],
+["Ի՞նչ է ռադուլան։",["Շնչառական օրգան","Ատամնիկներով պատված քերիչանման լեզու","Խեցի","Արյունատար անոթ"],1,"Ռադուլան օգնում է շատ փափկամարմինների սնունդը քերել։ Երկփեղկանիները այն չունեն։"],
+["Ինչպե՞ս են բազմանում փափկամարմինները։",["Միայն բողբոջմամբ","Սեռական ճանապարհով","Միայն բաժանմամբ","Միայն սպորներով"],1,"Փափկամարմինները բազմանում են սեռական ճանապարհով։"],
+["Ի՞նչ տեսակի արյունատար համակարգ ունեն փափկամարմինների մեծ մասը։",["Բաց","Փակ","Արյունատար համակարգ չունեն","Միայն մազանոթային"],0,"Փափկամարմինների մեծ մասն ունի բաց արյունատար համակարգ, իսկ գլխոտանիները՝ փակ։"],
+["Ո՞ր համակարգն է մասնակցում սննդի մարսմանը։",["Մարսողական համակարգը","Լողակը","Խեցին","Շոշափուկը"],0,"Փափկամարմիններն ունեն մարսողական համակարգ։"],
+["Քանի՞ շոշափուկ ունի ութոտնուկը։",["Չորս","Վեց","Ութ","Տասը"],2,"Ութոտնուկն ունի ութ շոշափուկ։"],
+["Ո՞ր փափկամարմինն է հայտնի թանաքանման հեղուկ արտազատելով։",["Կաղամարը","Խաղողի խխունջը","Միդիան","Ոստրեն"],0,"Կաղամարը վտանգի դեպքում կարող է արտազատել մուգ թանաքանման հեղուկ։"],
+["Ի՞նչ դեր ունեն երկփեղկանիները ջրային միջավայրում։",["Զտում են ջուրը","Չորացնում են ջրերը","Չեն ազդում միջավայրի վրա","Ստեղծում են քարեր"],0,"Շատ երկփեղկանիներ սնվում են ջուրը զտելով։"],
+["Ո՞րն է երկփեղկանի փափկամարմնի օրինակ։",["Ութոտնուկը","Միդիան","Խաղողի խխունջը","Կաղամարը"],1,"Միդիան ունի երկու փեղկից կազմված խեցի։"],
+["Ի՞նչն է բնորոշ փափկամարմիններին։",["Մարմնի փափուկ կառուցվածքը","Փետուրները","Հոդավորված վերջույթները","Ոսկրային կմախքը"],0,"Փափուկ մարմինը փափկամարմինների գլխավոր բնորոշ հատկանիշներից է։"]
+];
+let order=[],idx=0,score=0,name="",locked=false;
+const $=id=>document.getElementById(id);
+function beep(ok){try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:190;g.gain.value=.06;o.start();o.stop(c.currentTime+.15)}catch(e){}}
+function start(){name=$("player").value.trim()||"Մասնակից";order=data.map((_,i)=>i).sort(()=>Math.random()-.5);idx=0;score=0;$("intro").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");render()}
+function render(){locked=false;let q=data[order[idx]];$("counter").textContent=`Հարց ${idx+1} / 20`;$("score").textContent=`⭐ ${score} միավոր`;$("bar").style.width=(idx/20*100)+"%";$("question").textContent=q[0];$("answers").innerHTML="";$("feedback").classList.add("hidden");$("next").classList.add("hidden");$("next").textContent=idx===19?"Ավարտել խաղը 🏆":"Հաջորդ հարցը →";q[1].forEach((a,i)=>{let b=document.createElement("button");b.className="option";b.textContent=["Ա","Բ","Գ","Դ"][i]+". "+a;b.onclick=()=>answer(i);$("answers").appendChild(b)})}
+function answer(n){if(locked)return;locked=true;let q=data[order[idx]],ok=n===q[2];if(ok)score+=5;beep(ok);[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add("correct");else if(i===n)b.classList.add("wrong")});$("feedback").classList.remove("hidden");$("feedback").innerHTML=`<b>${ok?"🎉 Ճիշտ պատասխան։ +5 միավոր":"💡 Այս անգամ ճիշտ չէ։"}</b><br>${q[3]}`;$("score").textContent=`⭐ ${score} միավոր`;$("next").classList.remove("hidden")}
+function finish(){$("quiz").classList.add("hidden");$("result").classList.remove("hidden");$("winner").textContent=name;$("points").textContent=`Արդյունք՝ ${score} / 100 միավոր`}
+$("start").onclick=start;$("next").onclick=()=>{if(idx===19)finish();else{idx++;render()}};$("again").onclick=()=>{$("result").classList.add("hidden");$("intro").classList.remove("hidden");$("player").value=name};$("print").onclick=()=>window.print();
+</script></body></html>
